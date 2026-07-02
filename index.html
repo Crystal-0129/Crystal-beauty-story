@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crystal Beauty Story - Tu tienda de belleza favorita de Crystal M. Espinoza">
+    <meta name="theme-color" content="#D4A5A5">
+    <title>Crystal Beauty Story</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23D4A5A5' width='192' height='192'/><text x='96' y='130' font-size='90' fill='%23fff' text-anchor='middle' font-weight='bold'>C</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23D4A5A5' width='192' height='192'/><text x='96' y='130' font-size='90' fill='%23fff' text-anchor='middle' font-weight='bold'>C</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">💎 Crystal Beauty Story</div>
+                <div class="brand-name">Crystal M. Espinoza</div>
+            </div>
+            <div class="header-icons">
+                <button class="search-toggle" id="searchToggle" aria-label="Buscar">🔍</button>
+                <button class="cart-toggle" id="cartToggle" aria-label="Carrito">
+                    🛍️
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Buscador -->
+        <div class="search-container" id="searchContainer">
+            <input 
+                type="text" 
+                class="search-input" 
+                id="searchInput" 
+                placeholder="Buscar productos..."
+                aria-label="Campo de búsqueda"
+            >
+        </div>
+    </header>
+
+    <!-- Main Content (Ajustado para Bottom Nav) -->
+    <main class="main-content">
+        <!-- Banner Principal -->
+        <section class="banner">
+            <div class="banner-content">
+                <h1>Crystal Beauty Story</h1>
+                <p class="banner-subtitle">Productos Premium de Belleza</p>
+                <p class="banner-tagline">✨ Descubre tu belleza interior ✨</p>
+            </div>
+        </section>
+
+        <!-- Categorías en Tarjetas -->
+        <section class="categories-section">
+            <div class="categories-container">
+                <div class="category-card" data-category="promociones">
+                    <span class="category-icon">🎉</span>
+                    <span class="category-label">Promociones</span>
+                </div>
+                <div class="category-card" data-category="kits">
+                    <span class="category-icon">📦</span>
+                    <span class="category-label">Kits</span>
+                </div>
+                <div class="category-card" data-category="perfumes-mujer">
+                    <span class="category-icon">💐</span>
+                    <span class="category-label">Perfumes</span>
+                </div>
+                <div class="category-card" data-category="maquillaje">
+                    <span class="category-icon">💄</span>
+                    <span class="category-label">Maquillaje</span>
+                </div>
+                <div class="category-card" data-category="cuidado-personal">
+                    <span class="category-icon">🧴</span>
+                    <span class="category-label">Cuidado</span>
+                </div>
+                <div class="category-card" data-category="tratamiento-facial">
+                    <span class="category-icon">✨</span>
+                    <span class="category-label">Facial</span>
+                </div>
+                <div class="category-card" data-category="proteccion-solar">
+                    <span class="category-icon">☀️</span>
+                    <span class="category-label">Solar</span>
+                </div>
+                <div class="category-card" data-category="bebes-ninos">
+                    <span class="category-icon">👶</span>
+                    <span class="category-label">Bebés</span>
+                </div>
+                <div class="category-card" data-category="joyas">
+                    <span class="category-icon">💎</span>
+                    <span class="category-label">Joyas</span>
+                </div>
+                <div class="category-card" data-category="mundo-hombre">
+                    <span class="category-icon">👨</span>
+                    <span class="category-label">Hombre</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filtro Activo -->
+        <div class="active-filter" id="activeFilter"></div>
+
+        <!-- Catálogo de Productos -->
+        <section class="products-section">
+            <div class="products-container" id="productsContainer">
+                <!-- Los productos se cargarán dinámicamente aquí -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation Menu -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-page="home" aria-label="Inicio">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Inicio</span>
+        </button>
+        <button class="nav-item" data-page="store" aria-label="Tienda">
+            <span class="nav-icon">🛒</span>
+            <span class="nav-label">Tienda</span>
+        </button>
+        <button class="nav-item" data-page="cart" aria-label="Carrito">
+            <span class="nav-icon">🛍️</span>
+            <span class="nav-label">Carrito</span>
+            <span class="nav-badge" id="navCartBadge">0</span>
+        </button>
+        <button class="nav-item" data-page="profile" aria-label="Perfil">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">Perfil</span>
+        </button>
+        <button class="nav-item" data-page="settings" aria-label="Configuración">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-label">Config</span>
+        </button>
+    </nav>
+
+    <!-- Carrito (Modal) -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Mi Carrito</h2>
+                <button class="close-cart" id="closeCart" aria-label="Cerrar carrito">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Tu carrito está vacío</p>
+            </div>
+            <div class="cart-summary" id="cartSummary" style="display: none;">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+                <div class="cart-actions">
+                    <button class="whatsapp-btn" id="whatsappBtn">
+                        📱 Enviar Pedido por WhatsApp
+                    </button>
+                    <button class="clear-cart-btn" id="clearCartBtn">
+                        🗑️ Vaciar Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Modal Detalle de Producto -->
+    <div class="product-modal" id="productModal">
+        <div class="product-modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="modal-images" id="modalImages"></div>
+            <div class="modal-info" id="modalInfo"></div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(registration => console.log('SW registrado'))
+                .catch(error => console.log('SW error:', error));
+        }
+    </script>
+</body>
+</html>
